@@ -55,6 +55,7 @@ export interface Issue {
     /** The time of the first response to the issue, if any. */
     first_response_time?: (string | null) | undefined;
     follow_up?: Pylon.SlaTimes | undefined;
+    google_chat?: Pylon.GoogleChatInfo | undefined;
     /** The ID of the issue. */
     id: string;
     /** Whether this issue is an issue group. */
@@ -63,6 +64,7 @@ export interface Issue {
     latest_message_time?: (string | null) | undefined;
     /** The link to the issue in Pylon. */
     link: string;
+    microsoft_teams?: Pylon.MicrosoftTeamsInfo | undefined;
     next_reply?: Pylon.SlaTimes | undefined;
     /** The number of the issue. */
     number: number;

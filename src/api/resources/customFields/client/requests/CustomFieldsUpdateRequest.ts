@@ -11,7 +11,7 @@ import type * as Pylon from "../../../../index.js";
 export interface CustomFieldsUpdateRequest {
     /** The ID of the custom field. */
     id: string;
-    /** Options to add without replacing existing options or changing existing labels and AI criteria. Cannot be combined with select_options. */
+    /** Options to add without replacing existing options or changing existing labels and AI criteria. New slugs may contain only letters, numbers, and underscores. Cannot be combined with select_options. */
     add_select_options?: Pylon.CustomFieldDefinitionSelectOption[];
     /** The default value for single-valued custom fields. */
     default_value?: string;
@@ -28,7 +28,7 @@ export interface CustomFieldsUpdateRequest {
     /** AI selection criteria keyed by exact option slug. Omitted options are preserved; an empty string clears an option's criteria. */
     option_descriptions?: Record<string, string>;
     requirement?: Pylon.UpdateCustomFieldRequirement;
-    /** The complete list of options for a select or multiselect custom field. Options missing from the list are deleted and their stored values are cleared asynchronously. Prefer the dedicated select option endpoints, which can rename an option without losing stored values. */
+    /** The complete list of options for a select or multiselect custom field. New slugs may contain only letters, numbers, and underscores. Options missing from the list are deleted and their stored values are cleared asynchronously. Prefer the dedicated select option endpoints, which can rename an option without losing stored values. */
     select_options?: Pylon.CustomFieldDefinitionSelectOption[];
     /** The slug of the custom field. */
     slug?: string;

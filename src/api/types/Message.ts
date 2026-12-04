@@ -9,12 +9,16 @@ export interface Message {
     email_info?: Pylon.EmailMessageInfo | undefined;
     /** The URLs of the files in the message, if any. Signed download URLs. Fetch with a plain GET, no Authorization header. */
     file_urls?: string[] | undefined;
+    google_chat_info?: Pylon.GoogleChatInfo | undefined;
+    /** Whether the full original email has visible text that message_html omits, such as quoted history or answers typed inline inside it. Fetch the full email with GET /issues/{id}/messages/{message_id}. Always false for messages that are not emails. Some older emails read false here; the single-message endpoint checks them directly. */
+    has_full_body: boolean;
     /** The top-level Pylon message ID. Use this value as message_id when replying or when targeting an internal note's thread. */
     id: string;
     /** Whether the message is an internal note. If true, the message is not visible to the requester; if false, it is customer-visible. */
     is_private: boolean;
-    /** The HTML body of the message. */
+    /** The HTML body of the message. For emails, this is the newest reply only; quoted history below it is removed. */
     message_html: string;
+    microsoft_teams_info?: Pylon.MicrosoftTeamsInfo | undefined;
     /** The emoji reactions currently on the message, grouped by emoji. */
     reactions?: (Pylon.MessageReaction[] | null) | undefined;
     slack_info?: Pylon.SlackMessageInfo | undefined;
