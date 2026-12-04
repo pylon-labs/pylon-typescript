@@ -15,6 +15,8 @@ export interface TicketForm {
     is_public: boolean;
     /** The name of the ticket form. */
     name: string;
+    /** The preferred portal domain ID, if configured. */
+    portal_domain_id?: string | undefined;
     /** The slug of the ticket form. */
     slug: string;
     /** The URL of the ticket form. */

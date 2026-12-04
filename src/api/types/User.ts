@@ -27,4 +27,6 @@ export interface User {
     skills?: (Pylon.UserSkill[] | null) | undefined;
     /** The status of the user. Standard values are `active`, `away`, and `out_of_office`; custom status slugs are also supported. See GET /user-statuses for each status's category. */
     status: string;
+    /** The latest update timestamp stored on the user record. Changes confined to role assignments or routing skills can leave this value unchanged. */
+    updated_at: string;
 }
