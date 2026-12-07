@@ -64,7 +64,7 @@ export function normalizeClientOptions<T extends BaseClientOptions = BaseClientO
     const headers = mergeHeaders(
         {
             "X-Fern-Language": "JavaScript",
-            "User-Agent": "@usepylon/sdk/0.1.0-beta.5",
+            "User-Agent": "@usepylon/sdk/0.1.0-beta.6",
             "X-Fern-Runtime": core.RUNTIME.type,
             "X-Fern-Runtime-Version": core.RUNTIME.version,
         },
