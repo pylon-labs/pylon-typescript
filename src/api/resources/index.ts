@@ -7,6 +7,8 @@ export * from "./attachments/client/requests/index.js";
 export * as attachments from "./attachments/index.js";
 export * from "./auditLogs/client/requests/index.js";
 export * as auditLogs from "./auditLogs/index.js";
+export * from "./broadcasts/client/requests/index.js";
+export * as broadcasts from "./broadcasts/index.js";
 export * from "./callRecordings/client/requests/index.js";
 export * as callRecordings from "./callRecordings/index.js";
 export * from "./contacts/client/requests/index.js";

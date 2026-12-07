@@ -27,9 +27,9 @@ export interface CustomFieldsCreateRequest {
     label: string;
     /** The object type of the custom field. Can be "account", "issue", "contact", "task", "project", "meeting", "opportunity", or "feature_request". */
     object_type: CustomFieldsCreateRequest.ObjectType;
-    /** The list options of the select custom field. This is only present for select and multiselect custom fields. */
+    /** The list of options for the select or multiselect custom field. Option slugs may contain only letters, numbers, and underscores. */
     select_options?: Pylon.CustomFieldDefinitionSelectOption[];
-    /** The slug of the custom field. */
+    /** The slug of the custom field. May contain only lowercase letters, numbers, and underscores. Derived from the label when omitted. */
     slug?: string;
     /** The type of the custom field. Can be one of `text`, `number`, `boolean`, `date`, `datetime`, `user`, `url`, `select`, `multiselect`, or `web_research`. Number fields accept integers and fractional values, such as 7.4; decimal is not a separate field type. Web research is supported for accounts and for contacts when enabled for the organization. */
     type: string;

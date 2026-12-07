@@ -15,6 +15,6 @@ export interface CustomFieldsSelectOptionsCreateRequest {
     ai_description?: string;
     /** The display label of the option. */
     label: string;
-    /** The API slug stored as the option value. */
+    /** The API slug stored as the option value. May contain only letters, numbers, and underscores. */
     slug: string;
 }
