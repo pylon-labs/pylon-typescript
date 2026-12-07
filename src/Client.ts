@@ -5,6 +5,7 @@ import { ActivityTypesClient } from "./api/resources/activityTypes/client/Client
 import { ArticleFeedbackClient } from "./api/resources/articleFeedback/client/Client.js";
 import { AttachmentsClient } from "./api/resources/attachments/client/Client.js";
 import { AuditLogsClient } from "./api/resources/auditLogs/client/Client.js";
+import { BroadcastsClient } from "./api/resources/broadcasts/client/Client.js";
 import { CallRecordingsClient } from "./api/resources/callRecordings/client/Client.js";
 import { ContactsClient } from "./api/resources/contacts/client/Client.js";
 import { CustomFieldsClient } from "./api/resources/customFields/client/Client.js";
@@ -47,6 +48,7 @@ export class PylonClient {
     protected _articleFeedback: ArticleFeedbackClient | undefined;
     protected _attachments: AttachmentsClient | undefined;
     protected _auditLogs: AuditLogsClient | undefined;
+    protected _broadcasts: BroadcastsClient | undefined;
     protected _callRecordings: CallRecordingsClient | undefined;
     protected _contacts: ContactsClient | undefined;
     protected _customFields: CustomFieldsClient | undefined;
@@ -95,6 +97,10 @@ export class PylonClient {
 
     public get auditLogs(): AuditLogsClient {
         return (this._auditLogs ??= new AuditLogsClient(this._options));
+    }
+
+    public get broadcasts(): BroadcastsClient {
+        return (this._broadcasts ??= new BroadcastsClient(this._options));
     }
 
     public get callRecordings(): CallRecordingsClient {

@@ -12,4 +12,6 @@ export interface UserRole {
     permissions: Pylon.UserRolePermission[];
     /** The slug of the role. */
     slug: string;
+    /** When the role last changed, in RFC 3339 format. Pass it as expected_updated_at when updating the role. */
+    updated_at: string;
 }

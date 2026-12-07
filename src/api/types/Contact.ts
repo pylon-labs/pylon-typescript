@@ -32,4 +32,6 @@ export interface Contact {
     portal_role_id?: string | undefined;
     /** The primary phone number of the contact, if it exists. */
     primary_phone_number?: string | undefined;
+    /** The time the contact was last updated. Omitted for Patchwork requests. */
+    updated_at?: string | undefined;
 }

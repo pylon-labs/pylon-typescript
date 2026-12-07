@@ -16,6 +16,6 @@ export interface CustomFieldsSelectOptionsUpdateRequest {
     ai_description?: string;
     /** A replacement display label. */
     label?: string;
-    /** A replacement API slug. Existing object values and persisted filters are migrated to this slug. */
+    /** A replacement API slug. New slugs may contain only letters, numbers, and underscores. Existing object values and persisted filters are migrated to this slug. */
     slug?: string;
 }
