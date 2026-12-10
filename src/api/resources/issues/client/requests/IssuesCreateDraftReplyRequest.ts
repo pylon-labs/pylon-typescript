@@ -10,6 +10,8 @@
 export interface IssuesCreateDraftReplyRequest {
     /** The ID of the issue. */
     issue_id: string;
+    /** URLs of up to 50 files to attach to this draft reply. On update, this replaces the attachment list. Omit it or pass an empty list to clear the attachments. */
+    attachment_urls?: string[];
     /** The draft's BCC recipients. See to_emails. */
     bcc_emails?: string[];
     /** The draft body in HTML. */
