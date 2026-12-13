@@ -10,6 +10,8 @@
 export interface IssuesCreateDraftReplyRequest {
     /** The ID of the issue. */
     issue_id: string;
+    /** URLs of up to 50 files to attach to this draft reply. On update, this replaces the attachment list. Omit it or pass an empty list to clear the attachments. */
+    attachment_urls?: string[];
     /** The draft's BCC recipients. See to_emails. */
     bcc_emails?: string[];
     /** The draft body in HTML. */
@@ -18,6 +20,6 @@ export interface IssuesCreateDraftReplyRequest {
     cc_emails?: string[];
     /** The draft's To recipients. If any of to_emails, cc_emails, or bcc_emails is provided, the draft uses exactly those lists and an omitted list is saved empty; omit all three to use the composer's default recipients. */
     to_emails?: string[];
-    /** The active Pylon user who should own and see the draft. Defaults to the API-token user when it is a human Pylon user; required for unlinked or service API tokens. */
+    /** The active Pylon user who should own and see the draft. Defaults to the API-token user when it is a human Pylon user; required for unlinked or service API tokens. A token that acts as a non-admin teammate may only use that teammate's own ID. */
     user_id?: string;
 }

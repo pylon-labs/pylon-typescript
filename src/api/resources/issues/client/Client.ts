@@ -11,6 +11,7 @@ import * as errors from "../../../../errors/index.js";
 import * as Pylon from "../../../index.js";
 import { FollowersClient } from "../resources/followers/client/Client.js";
 import { MessagesClient } from "../resources/messages/client/Client.js";
+import { SlasClient } from "../resources/slas/client/Client.js";
 import { SurveyResponsesClient } from "../resources/surveyResponses/client/Client.js";
 import { ThreadsClient } from "../resources/threads/client/Client.js";
 import { VoiceCallsClient } from "../resources/voiceCalls/client/Client.js";
@@ -25,6 +26,7 @@ export class IssuesClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<IssuesClient.Options>;
     protected _followers: FollowersClient | undefined;
     protected _messages: MessagesClient | undefined;
+    protected _slas: SlasClient | undefined;
     protected _surveyResponses: SurveyResponsesClient | undefined;
     protected _threads: ThreadsClient | undefined;
     protected _voiceCalls: VoiceCallsClient | undefined;
@@ -39,6 +41,10 @@ export class IssuesClient {
 
     public get messages(): MessagesClient {
         return (this._messages ??= new MessagesClient(this._options));
+    }
+
+    public get slas(): SlasClient {
+        return (this._slas ??= new SlasClient(this._options));
     }
 
     public get surveyResponses(): SurveyResponsesClient {

@@ -11,6 +11,6 @@ export interface ImportIssueMessage {
     created_at?: string | undefined;
     /** Whether the message is private. */
     is_private: boolean;
-    /** The user that sent the message. Only one of user_id or contact_id can be specified. */
+    /** The user that sent the message. Only one of user_id or contact_id can be specified. A token that acts as a non-admin teammate may only use that teammate's own ID. */
     user_id?: string | undefined;
 }

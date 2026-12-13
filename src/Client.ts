@@ -21,6 +21,8 @@ import { MacrosClient } from "./api/resources/macros/client/Client.js";
 import { MeClient } from "./api/resources/me/client/Client.js";
 import { MilestonesClient } from "./api/resources/milestones/client/Client.js";
 import { ProjectsClient } from "./api/resources/projects/client/Client.js";
+import { QaClient } from "./api/resources/qa/client/Client.js";
+import { SlasClient } from "./api/resources/slas/client/Client.js";
 import { SurveysClient } from "./api/resources/surveys/client/Client.js";
 import { TagsClient } from "./api/resources/tags/client/Client.js";
 import { TaskStatusesClient } from "./api/resources/taskStatuses/client/Client.js";
@@ -64,6 +66,7 @@ export class PylonClient {
     protected _me: MeClient | undefined;
     protected _milestones: MilestonesClient | undefined;
     protected _projects: ProjectsClient | undefined;
+    protected _slas: SlasClient | undefined;
     protected _surveys: SurveysClient | undefined;
     protected _tags: TagsClient | undefined;
     protected _taskStatuses: TaskStatusesClient | undefined;
@@ -74,6 +77,7 @@ export class PylonClient {
     protected _userRoles: UserRolesClient | undefined;
     protected _userStatuses: UserStatusesClient | undefined;
     protected _users: UsersClient | undefined;
+    protected _qa: QaClient | undefined;
 
     constructor(options: PylonClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
@@ -163,6 +167,10 @@ export class PylonClient {
         return (this._projects ??= new ProjectsClient(this._options));
     }
 
+    public get slas(): SlasClient {
+        return (this._slas ??= new SlasClient(this._options));
+    }
+
     public get surveys(): SurveysClient {
         return (this._surveys ??= new SurveysClient(this._options));
     }
@@ -201,6 +209,10 @@ export class PylonClient {
 
     public get users(): UsersClient {
         return (this._users ??= new UsersClient(this._options));
+    }
+
+    public get qa(): QaClient {
+        return (this._qa ??= new QaClient(this._options));
     }
 
     /**
