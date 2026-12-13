@@ -23,6 +23,6 @@ export interface IssuesCreateNoteRequest {
     thread_id?: string;
     /** Optional name for a new Pylon-only internal thread. Used only when neither thread_id nor message_id is provided and no Slack-backed internal thread exists. */
     thread_name?: string;
-    /** Optional user ID to post the message as. If not provided, the API token user will be used. */
+    /** Optional user ID to post the message as. If not provided, the API token user will be used. A token that acts as a non-admin teammate may only use that teammate's own ID. */
     user_id?: string;
 }

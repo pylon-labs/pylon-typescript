@@ -22,6 +22,6 @@ export interface AccountsActivitiesCreateRequest {
     link_text?: string;
     /** The slug of the activity to create. */
     slug: string;
-    /** Optional user ID of the actor of the activity. */
+    /** Optional user ID of the actor of the activity. A token that acts as a non-admin teammate may only use that teammate's own ID. */
     user_id?: string;
 }

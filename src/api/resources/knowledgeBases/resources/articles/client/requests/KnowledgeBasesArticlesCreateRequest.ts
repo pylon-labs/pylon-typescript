@@ -13,7 +13,7 @@ import type * as Pylon from "../../../../../../index.js";
 export interface KnowledgeBasesArticlesCreateRequest {
     /** The ID of the knowledge base the article is being added to. */
     knowledge_base_id: string;
-    /** The ID of the user attributed as the author of the article. */
+    /** The ID of the user attributed as the author of the article. A token that acts as a non-admin teammate may only use that teammate's own ID. */
     author_user_id: string;
     /** The HTML body of the article. Required unless body_markdown is set. */
     body_html?: string;
