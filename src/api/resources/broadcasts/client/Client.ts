@@ -138,7 +138,7 @@ export class BroadcastsClient {
     /**
      * Returns a broadcast summary in any lifecycle state. Recurring/series steps, branching, enrollment rules, and dynamic audience rules are not exposed. Explicit recipient IDs and the parent message are not a complete campaign definition. This endpoint never modifies or sends a broadcast.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.BroadcastsGetRequest} request
      * @param {BroadcastsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -237,5 +237,238 @@ export class BroadcastsClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/broadcasts/{id}");
+    }
+
+    /**
+     * Partially updates a draft or scheduled send-once email or Slack/Teams broadcast. Omitted fields preserve their saved values; recipient arrays replace the selection. Set scheduled_for to a future timestamp to schedule/reschedule, or null to cancel. Updates are atomic and never send immediately. Recurring, series, Telegram, imported/filter audiences, attachments, and advanced sender settings are not supported. Delivery already in progress cannot be edited. A stale expected_revision returns 409 without changes. After a timeout, read GetBroadcast to check the saved state before deciding whether another update is needed.
+     *
+     * **Rate limit:** 30 requests per minute
+     *
+     * @param {Pylon.BroadcastsUpdateRequest} request
+     * @param {BroadcastsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Pylon.BadRequestError}
+     * @throws {@link Pylon.UnauthorizedError}
+     * @throws {@link Pylon.ForbiddenError}
+     * @throws {@link Pylon.NotFoundError}
+     * @throws {@link Pylon.ConflictError}
+     * @throws {@link Pylon.TooManyRequestsError}
+     * @throws {@link Pylon.InternalServerError}
+     * @throws {@link errors.PylonError}
+     * @throws {@link errors.PylonTimeoutError}
+     *
+     * @example
+     *     await client.broadcasts.update({
+     *         id: "id",
+     *         expected_revision: "expected_revision"
+     *     })
+     */
+    public update(
+        request: Pylon.BroadcastsUpdateRequest,
+        requestOptions?: BroadcastsClient.RequestOptions,
+    ): core.HttpResponsePromise<Pylon.MutateBroadcastResponseBody> {
+        return core.HttpResponsePromise.fromPromise(this.__update(request, requestOptions));
+    }
+
+    private async __update(
+        request: Pylon.BroadcastsUpdateRequest,
+        requestOptions?: BroadcastsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Pylon.MutateBroadcastResponseBody>> {
+        const { id, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.PylonEnvironment.Us,
+                `broadcasts/${core.url.encodePathParam(id)}`,
+            ),
+            method: "PATCH",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Pylon.MutateBroadcastResponseBody, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Pylon.BadRequestError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Pylon.UnauthorizedError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Pylon.ForbiddenError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Pylon.NotFoundError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 409:
+                    throw new Pylon.ConflictError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Pylon.TooManyRequestsError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new Pylon.InternalServerError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.PylonError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "PATCH", "/broadcasts/{id}");
+    }
+
+    /**
+     * Queues the saved unscheduled draft for immediate asynchronous delivery. Only supported send-once email and Slack/Teams drafts can be sent; recurring, series and Telegram are rejected. Choose a valid sender and explicit recipients first. Cancel any existing schedule before sending. Check GetBroadcast for delivery state. A stale expected_revision or a draft already queued for delivery returns 409. After a timeout, read GetBroadcast to check whether the send was accepted; never create another broadcast solely because a response was lost.
+     *
+     * **Rate limit:** 30 requests per minute
+     *
+     * @param {Pylon.BroadcastsSendRequest} request
+     * @param {BroadcastsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Pylon.BadRequestError}
+     * @throws {@link Pylon.UnauthorizedError}
+     * @throws {@link Pylon.ForbiddenError}
+     * @throws {@link Pylon.NotFoundError}
+     * @throws {@link Pylon.ConflictError}
+     * @throws {@link Pylon.TooManyRequestsError}
+     * @throws {@link Pylon.InternalServerError}
+     * @throws {@link errors.PylonError}
+     * @throws {@link errors.PylonTimeoutError}
+     *
+     * @example
+     *     await client.broadcasts.send({
+     *         broadcast_id: "id",
+     *         expected_revision: "expected_revision"
+     *     })
+     */
+    public send(
+        request: Pylon.BroadcastsSendRequest,
+        requestOptions?: BroadcastsClient.RequestOptions,
+    ): core.HttpResponsePromise<Pylon.MutateBroadcastResponseBody> {
+        return core.HttpResponsePromise.fromPromise(this.__send(request, requestOptions));
+    }
+
+    private async __send(
+        request: Pylon.BroadcastsSendRequest,
+        requestOptions?: BroadcastsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Pylon.MutateBroadcastResponseBody>> {
+        const { broadcast_id: broadcastId, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.PylonEnvironment.Us,
+                `broadcasts/${core.url.encodePathParam(broadcastId)}/send`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Pylon.MutateBroadcastResponseBody, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Pylon.BadRequestError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Pylon.UnauthorizedError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Pylon.ForbiddenError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Pylon.NotFoundError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 409:
+                    throw new Pylon.ConflictError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Pylon.TooManyRequestsError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new Pylon.InternalServerError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.PylonError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/broadcasts/{broadcast_id}/send",
+        );
     }
 }

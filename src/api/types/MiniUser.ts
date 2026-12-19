@@ -5,4 +5,6 @@ export interface MiniUser {
     email?: string | undefined;
     /** The ID of the user. */
     id: string;
+    /** The display name of the user. */
+    name?: string | undefined;
 }

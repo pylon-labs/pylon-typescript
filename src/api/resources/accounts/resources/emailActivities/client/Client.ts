@@ -28,7 +28,7 @@ export class EmailActivitiesClient {
      * - Internal account ID (UUID format)
      * - External ID (any string format)
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 240 requests per minute
      *
      * @param {Pylon.accounts.AccountsEmailActivitiesListRequest} request
      * @param {EmailActivitiesClient.RequestOptions} requestOptions - Request-specific configuration.

@@ -8,6 +8,8 @@ export interface CreateBroadcastDraftResult {
     owner_id: string;
     /** True when the original broadcast was returned. No edits or sends occurred. */
     reused: boolean;
+    /** Opaque saved-state revision for subsequent updates or sends. */
+    revision: string;
     /** Current campaign kind, including changes made in the editor since creation. */
     send_method: string;
     /** Current lifecycle state. Clients must tolerate additional states. */

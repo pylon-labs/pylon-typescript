@@ -62,7 +62,7 @@ export class IssuesClient {
     /**
      * Returns a paginated list of issues created within a required time range (max 365 days). Results are sorted by created_at, newest first. To filter on updated_at or other timestamps, use POST /issues/search.
      *
-     * **Rate limit:** 30 requests per minute
+     * **Rate limit:** 45 requests per minute
      *
      * @param {Pylon.IssuesListRequest} request
      * @param {IssuesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -184,6 +184,8 @@ export class IssuesClient {
     /**
      * Creates a new issue and its first message. Requires either an account_id or requester information.
      *
+     * With draft=true, saves a new Slack draft in the owner's Drafts list and returns HTTP 201 with the draft ID and edit link. Only submitting the draft in Create Issue creates the issue and posts to Slack. Each call saves a separate draft. For replies on existing issues use POST /issues/{id}/draft-reply.
+     *
      * Requester fields identify the customer, user_id or contact_id identifies the first-message author, and destination_metadata controls delivery. These choices are independent. If destination_metadata is omitted, the first message is an internal note and no customer is contacted. See the request-field descriptions and examples for destination-specific requirements.
      *
      * **Rate limit:** 30 requests per minute
@@ -231,6 +233,18 @@ export class IssuesClient {
      *
      * @example
      *     await client.issues.create({
+     *         body_html: "<p>Can you both confirm the date for our first test order?</p>",
+     *         destination_metadata: {
+     *             destination: "email",
+     *             email: "support@example.com",
+     *             to_emails: ["integration@partner.example"]
+     *         },
+     *         requester_email: "alex@customer.example",
+     *         title: "Order sync setup"
+     *     })
+     *
+     * @example
+     *     await client.issues.create({
      *         account_id: "acc_123",
      *         body_html: "<p>We are scheduling maintenance for this weekend.</p>",
      *         destination_metadata: {
@@ -238,6 +252,19 @@ export class IssuesClient {
      *             slack_channel_id: "C0123456789"
      *         },
      *         title: "Maintenance window"
+     *     })
+     *
+     * @example
+     *     await client.issues.create({
+     *         account_id: "acc_123",
+     *         body_html: "<p>Subscriptions grew 12% this week.</p>",
+     *         destination_metadata: {
+     *             destination: "slack",
+     *             slack_channel_id: "C0123456789"
+     *         },
+     *         draft: true,
+     *         title: "Campaign results",
+     *         user_id: "user_123"
      *     })
      *
      * @example
@@ -913,7 +940,7 @@ export class IssuesClient {
     /**
      * Returns a single issue by ID or issue number.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.IssuesGetRequest} request
      * @param {IssuesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -1109,7 +1136,7 @@ export class IssuesClient {
     /**
      * Updates an existing issue. Only provided fields are modified.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 180 requests per minute
      *
      * @param {Pylon.IssuesUpdateRequest} request
      * @param {IssuesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -1917,7 +1944,7 @@ export class IssuesClient {
     /**
      * Snoozes an issue until the specified date and time.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 180 requests per minute
      *
      * @param {Pylon.IssuesSnoozeRequest} request
      * @param {IssuesClient.RequestOptions} requestOptions - Request-specific configuration.

@@ -34,6 +34,18 @@ import type * as Pylon from "../../../../index.js";
  *
  * @example
  *     {
+ *         body_html: "<p>Can you both confirm the date for our first test order?</p>",
+ *         destination_metadata: {
+ *             destination: "email",
+ *             email: "support@example.com",
+ *             to_emails: ["integration@partner.example"]
+ *         },
+ *         requester_email: "alex@customer.example",
+ *         title: "Order sync setup"
+ *     }
+ *
+ * @example
+ *     {
  *         account_id: "acc_123",
  *         body_html: "<p>We are scheduling maintenance for this weekend.</p>",
  *         destination_metadata: {
@@ -41,6 +53,19 @@ import type * as Pylon from "../../../../index.js";
  *             slack_channel_id: "C0123456789"
  *         },
  *         title: "Maintenance window"
+ *     }
+ *
+ * @example
+ *     {
+ *         account_id: "acc_123",
+ *         body_html: "<p>Subscriptions grew 12% this week.</p>",
+ *         destination_metadata: {
+ *             destination: "slack",
+ *             slack_channel_id: "C0123456789"
+ *         },
+ *         draft: true,
+ *         title: "Campaign results",
+ *         user_id: "user_123"
  *     }
  *
  * @example
@@ -78,6 +103,8 @@ export interface IssuesCreateRequest {
     /** Whether the issue should be visible in the customer portal. When destination is "customer_portal", this is set to true and cannot be false. */
     customer_portal_visible?: boolean;
     destination_metadata?: Pylon.DestinationMetadata;
+    /** Currently supported for Slack only. Set to true to save a private new-issue draft without creating an issue or sending a message. Requires account_id, destination_metadata.destination="slack" and an explicit slack_channel_id. Only existing requesters and tags are supported. Omit type, created_at and customer author fields. Defaults to false. */
+    draft?: boolean;
     /** The priority of the issue. Can be one of: urgent, high, medium, or low. */
     priority?: IssuesCreateRequest.Priority;
     /** The URL of an avatar of the requester. */
@@ -98,7 +125,7 @@ export interface IssuesCreateRequest {
     title: string;
     /** Set to "ticket" to create the issue as a ticket. Issues with destination "slack" are otherwise created as conversations so that new top-level channel messages can be grouped into them; all other issues are created as tickets. */
     type?: IssuesCreateRequest.Type;
-    /** The internal Pylon user to attribute the first message to. This does not assign the user as the requester. Only one of user_id or contact_id can be provided. If neither is set, the API token's user is used. A token that acts as a non-admin teammate may only use that teammate's own ID. */
+    /** For drafts, the owner must be an active human teammate with issue write access on the account. Defaults to the token's human user. Service and unlinked tokens must specify user_id. For immediate creation, the internal Pylon user to attribute the first message to. This does not assign the user as the requester. Only one of user_id or contact_id can be provided. If neither is set, the API token's user is used. A token that acts as a non-admin teammate may only use that teammate's own ID. */
     user_id?: string;
 }
 

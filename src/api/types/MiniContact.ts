@@ -5,4 +5,6 @@ export interface MiniContact {
     email?: string | undefined;
     /** The ID of the contact. */
     id: string;
+    /** The display name of the contact. */
+    name?: string | undefined;
 }

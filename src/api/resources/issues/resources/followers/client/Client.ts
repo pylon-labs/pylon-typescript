@@ -26,7 +26,7 @@ export class FollowersClient {
     /**
      * Returns the list of followers for the specified issue.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.issues.IssuesFollowersListRequest} request
      * @param {FollowersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -130,7 +130,7 @@ export class FollowersClient {
     /**
      * By default, adds followers. To remove followers, set the operation field to "remove".
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 180 requests per minute
      *
      * @param {Pylon.issues.IssuesFollowersAddRequest} request
      * @param {FollowersClient.RequestOptions} requestOptions - Request-specific configuration.

@@ -2,6 +2,7 @@
 
 import type { BaseClientOptions } from "../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
+import { GradesClient } from "../resources/grades/client/Client.js";
 import { ScoresClient } from "../resources/scores/client/Client.js";
 
 export declare namespace QaClient {
@@ -10,10 +11,15 @@ export declare namespace QaClient {
 
 export class QaClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<QaClient.Options>;
+    protected _grades: GradesClient | undefined;
     protected _scores: ScoresClient | undefined;
 
     constructor(options: QaClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
+    }
+
+    public get grades(): GradesClient {
+        return (this._grades ??= new GradesClient(this._options));
     }
 
     public get scores(): ScoresClient {
