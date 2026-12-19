@@ -3,4 +3,6 @@
 export interface MiniTeam {
     /** The ID of the team. */
     id: string;
+    /** The name of the team. */
+    name?: string | undefined;
 }

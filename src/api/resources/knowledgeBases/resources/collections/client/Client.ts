@@ -26,7 +26,7 @@ export class CollectionsClient {
     /**
      * Returns all collections for the specified knowledge base.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 240 requests per minute
      *
      * @param {Pylon.knowledgeBases.KnowledgeBasesCollectionsListRequest} request
      * @param {CollectionsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -135,7 +135,7 @@ export class CollectionsClient {
     /**
      * Creates a new collection within a knowledge base.
      *
-     * **Rate limit:** 30 requests per minute
+     * **Rate limit:** 45 requests per minute
      *
      * @param {Pylon.knowledgeBases.KnowledgeBasesCollectionsCreateRequest} request
      * @param {CollectionsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -248,7 +248,7 @@ export class CollectionsClient {
     /**
      * Returns a single collection by ID within the specified knowledge base.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 240 requests per minute
      *
      * @param {Pylon.knowledgeBases.KnowledgeBasesCollectionsGetRequest} request
      * @param {CollectionsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -468,7 +468,7 @@ export class CollectionsClient {
     /**
      * Updates an existing collection. Only provided fields are modified.
      *
-     * **Rate limit:** 30 requests per minute
+     * **Rate limit:** 45 requests per minute
      *
      * @param {Pylon.knowledgeBases.KnowledgeBasesCollectionsUpdateRequest} request
      * @param {CollectionsClient.RequestOptions} requestOptions - Request-specific configuration.

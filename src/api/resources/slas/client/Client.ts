@@ -26,7 +26,7 @@ export class SlasClient {
      * Get SLAs changed since a time
      * Returns SLAs in the order they last changed, oldest first, including deleted SLAs.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.SlasListRequest} request
      * @param {SlasClient.RequestOptions} requestOptions - Request-specific configuration.

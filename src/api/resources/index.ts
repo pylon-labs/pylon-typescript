@@ -57,3 +57,5 @@ export * as userRoles from "./userRoles/index.js";
 export * as userStatuses from "./userStatuses/index.js";
 export * from "./users/client/requests/index.js";
 export * as users from "./users/index.js";
+export * from "./webhookEndpoints/client/requests/index.js";
+export * as webhookEndpoints from "./webhookEndpoints/index.js";

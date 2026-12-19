@@ -155,7 +155,7 @@ export class MilestonesClient {
      *
      * Milestones belonging to an unlaunched project are not returned.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 240 requests per minute
      *
      * @param {Pylon.MilestonesSearchRequest} request
      * @param {MilestonesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -265,7 +265,7 @@ export class MilestonesClient {
     /**
      * Returns a single milestone by ID.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.MilestonesGetRequest} request
      * @param {MilestonesClient.RequestOptions} requestOptions - Request-specific configuration.

@@ -9,4 +9,9 @@
 export interface AccountsDeleteRequest {
     /** The ID or external ID of the account to delete. */
     id: string;
+    /**
+     * Erase the account's personal data, including its contacts and every issue on the account, before deleting it. Only available to admins.
+     * The erasure runs in the background: the response is 202 with the ID of the job that performs it. Erasure can't be undone.
+     */
+    erase?: boolean;
 }

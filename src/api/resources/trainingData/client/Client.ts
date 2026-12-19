@@ -32,7 +32,7 @@ export class TrainingDataClient {
     /**
      * Returns all training data configurations for the organization.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {TrainingDataClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -457,7 +457,7 @@ export class TrainingDataClient {
     /**
      * Returns a single training data configuration by ID.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.TrainingDataGetRequest} request
      * @param {TrainingDataClient.RequestOptions} requestOptions - Request-specific configuration.

@@ -21,4 +21,8 @@ export interface ExternalIssue {
      * Known values: `open`, `closed`, `canceled`. This list is not exhaustive.
      */
     state?: string | undefined;
+    /** The workflow status label of the external issue, such as "In Progress" or "In Review", when synced from the source. */
+    state_label?: string | undefined;
+    /** The title of the external issue, when synced from the source. */
+    title?: string | undefined;
 }

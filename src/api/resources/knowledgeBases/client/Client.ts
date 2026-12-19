@@ -49,7 +49,7 @@ export class KnowledgeBasesClient {
     /**
      * Returns all knowledge bases for the organization.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {KnowledgeBasesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -147,7 +147,7 @@ export class KnowledgeBasesClient {
     /**
      * Returns a single knowledge base by ID.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.KnowledgeBasesGetRequest} request
      * @param {KnowledgeBasesClient.RequestOptions} requestOptions - Request-specific configuration.

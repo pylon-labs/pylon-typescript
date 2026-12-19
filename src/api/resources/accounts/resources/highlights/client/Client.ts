@@ -26,7 +26,7 @@ export class HighlightsClient {
     /**
      * Creates a new highlight on an account.
      *
-     * **Rate limit:** 30 requests per minute
+     * **Rate limit:** 45 requests per minute
      *
      * @param {Pylon.accounts.AccountsHighlightsCreateRequest} request
      * @param {HighlightsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -255,7 +255,7 @@ export class HighlightsClient {
     /**
      * Updates an existing account highlight. Only provided fields are modified.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 180 requests per minute
      *
      * @param {Pylon.accounts.AccountsHighlightsUpdateRequest} request
      * @param {HighlightsClient.RequestOptions} requestOptions - Request-specific configuration.
