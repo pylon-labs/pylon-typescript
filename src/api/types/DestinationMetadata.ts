@@ -2,7 +2,7 @@
 
 /**
  * Specifies if/how communication will be delivered to the customer.
- * You can configure the issue to contact the requester via email, Slack, in-app chat, SMS, WhatsApp, make it available only in the customer portal, or keep it internal.
+ * You can configure the issue to contact the requester via email, Slack, in-app chat, SMS, WhatsApp, Telegram, make it available only in the customer portal, or keep it internal.
  * If an external destination is specified, a message with the issue's BodyHTML will be delivered to the requester. The `customer_portal` destination requires Customer Portal to be enabled and creates a customer-visible message without external delivery.
  * To avoid contacting the requester, omit destination_metadata from the create-issue request or specify the `internal` destination.
  * If destination_metadata is provided, destination is required.
@@ -10,7 +10,7 @@
 export interface DestinationMetadata {
     /** The ID of the chat widget app to use for in-app chat. */
     chat_widget_app_id?: string | undefined;
-    /** The destination type of the issue. Can be "email", "slack", "in_app_chat", "customer_portal", "sms", "whatsapp", or "internal". Required when destination_metadata is provided. Use "customer_portal" for a customer-visible issue with no external delivery; Customer Portal must be enabled for the organization. To create an internal issue, omit destination_metadata or set this field to "internal". */
+    /** The destination type of the issue. Can be "email", "slack", "in_app_chat", "customer_portal", "sms", "whatsapp", "telegram", or "internal". Required when destination_metadata is provided. Use "telegram" to post the issue body into a Telegram chat linked to the issue's account; the issue needs an account with a linked Telegram chat and is sent as a Pylon user, so contact_id can't be used. Use "customer_portal" for a customer-visible issue with no external delivery; Customer Portal must be enabled for the organization. To create an internal issue, omit destination_metadata or set this field to "internal". */
     destination: DestinationMetadata.Destination;
     /** The email that emails to the requester will be sent from. You must configure an email app in Pylon with this address. */
     email?: string | undefined;
@@ -26,6 +26,10 @@ export interface DestinationMetadata {
     from_whatsapp_phone_number?: string | undefined;
     /** The ID of the Slack channel to start the conversation in, as returned in the account's `channels[].channel_id`. Only valid when destination is "slack". Must be a non-internal Slack channel connected to the issue's account. Defaults to the account's primary Slack channel. */
     slack_channel_id?: string | undefined;
+    /** The ID of the Telegram chat to start the conversation in, as returned in the account's `channels[].channel_id`. Only valid when destination is "telegram". Must be a Telegram chat linked to the issue's account. Defaults to the account's linked Telegram chat. */
+    telegram_channel_id?: string | undefined;
+    /** Additional To addresses for the first email. Only valid when destination is "email". The requester stays first in To and remains the issue's requester. Omit this list or leave it empty to send only to the requester and any CC or BCC recipients. With a non-empty list, duplicate addresses are matched case-insensitively and kept once, in order of precedence from To to CC to BCC. */
+    to_emails?: string[] | undefined;
     /** The ID of the WhatsApp app to send messages from. Required if destination is "whatsapp" unless from_whatsapp_phone_number is provided. Deprecated: Use from_whatsapp_phone_number instead. */
     whatsapp_app_id?: string | undefined;
     /** The language of the WhatsApp message template to use. Required if destination is "whatsapp". */
@@ -35,7 +39,7 @@ export interface DestinationMetadata {
 }
 
 export namespace DestinationMetadata {
-    /** The destination type of the issue. Can be "email", "slack", "in_app_chat", "customer_portal", "sms", "whatsapp", or "internal". Required when destination_metadata is provided. Use "customer_portal" for a customer-visible issue with no external delivery; Customer Portal must be enabled for the organization. To create an internal issue, omit destination_metadata or set this field to "internal". */
+    /** The destination type of the issue. Can be "email", "slack", "in_app_chat", "customer_portal", "sms", "whatsapp", "telegram", or "internal". Required when destination_metadata is provided. Use "telegram" to post the issue body into a Telegram chat linked to the issue's account; the issue needs an account with a linked Telegram chat and is sent as a Pylon user, so contact_id can't be used. Use "customer_portal" for a customer-visible issue with no external delivery; Customer Portal must be enabled for the organization. To create an internal issue, omit destination_metadata or set this field to "internal". */
     export const Destination = {
         Slack: "slack",
         Email: "email",
@@ -44,6 +48,7 @@ export namespace DestinationMetadata {
         Internal: "internal",
         Sms: "sms",
         Whatsapp: "whatsapp",
+        Telegram: "telegram",
     } as const;
     export type Destination = (typeof Destination)[keyof typeof Destination];
 }

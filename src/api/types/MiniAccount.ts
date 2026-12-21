@@ -4,7 +4,7 @@ import type * as Pylon from "../index.js";
 
 export interface MiniAccount {
     /** External IDs associated with the account. */
-    external_ids?: (Pylon.ExternalId[] | null) | undefined;
+    external_ids: Pylon.IssueExternalId[] | null;
     /** The ID of the account. */
     id: string;
 }

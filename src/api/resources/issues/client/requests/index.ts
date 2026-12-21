@@ -1,6 +1,7 @@
 export { IssuesBulkUpdateRequest } from "./IssuesBulkUpdateRequest.js";
 export type { IssuesCreateAiResponseRequest } from "./IssuesCreateAiResponseRequest.js";
 export type { IssuesCreateDraftReplyRequest } from "./IssuesCreateDraftReplyRequest.js";
+export { IssuesCreateDraftRequest } from "./IssuesCreateDraftRequest.js";
 export type { IssuesCreateNoteRequest } from "./IssuesCreateNoteRequest.js";
 export { IssuesCreateRequest } from "./IssuesCreateRequest.js";
 export type { IssuesDeleteRequest } from "./IssuesDeleteRequest.js";

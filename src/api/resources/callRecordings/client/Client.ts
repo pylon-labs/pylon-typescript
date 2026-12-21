@@ -161,7 +161,7 @@ export class CallRecordingsClient {
      *
      * Timestamp values use RFC 3339 format, such as `2026-10-01T00:00:00Z`.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 240 requests per minute
      *
      * @param {Pylon.CallRecordingsSearchRequest} request
      * @param {CallRecordingsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -276,7 +276,7 @@ export class CallRecordingsClient {
     /**
      * Returns a single call recording by ID.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.CallRecordingsGetRequest} request
      * @param {CallRecordingsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -487,7 +487,7 @@ export class CallRecordingsClient {
     /**
      * Updates a call recording by ID. Only provided fields are modified.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 180 requests per minute
      *
      * @param {Pylon.CallRecordingsUpdateRequest} request
      * @param {CallRecordingsClient.RequestOptions} requestOptions - Request-specific configuration.

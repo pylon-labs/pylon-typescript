@@ -3,12 +3,13 @@
 import type * as Pylon from "../index.js";
 
 export interface Issue {
-    account?: (Pylon.MiniAccount | null) | undefined;
+    account: Pylon.MiniAccount | null;
     /** Active time spent on the issue broken down per user, if any. */
     active_time_by_user?: Pylon.ActiveTimeByUser[] | undefined;
     /** The total active time spent on the issue in seconds, if any. Equals the sum of the per-user active time. */
     active_time_seconds?: number | undefined;
-    assignee?: (Pylon.MiniUser | null) | undefined;
+    ai_agent?: Pylon.IssueAiAgent | undefined;
+    assignee: Pylon.MiniUser | null;
     /** The attachment URLs attached to this issue, if any. Signed download URLs. Fetch with a plain GET, no Authorization header. */
     attachment_urls?: string[] | undefined;
     /** Whether any message on the issue has an unverified author identity. True if any message author's identity has NOT been verified (e.g., from public forms). */
@@ -33,7 +34,7 @@ export interface Issue {
     /** The CSAT responses of the issue, if any. */
     csat_responses?: Pylon.CsatResponse[] | undefined;
     /** Custom field values associated with the issue. */
-    custom_fields?: (Record<string, Pylon.CustomFieldValue | null> | null) | undefined;
+    custom_fields: Record<string, Pylon.IssueCustomFieldValue>;
     /** The customer-facing title displayed in the customer portal, separate from the internal issue title. */
     customer_portal_title: string;
     /** Whether the issue is visible in the customer portal. */
@@ -43,25 +44,31 @@ export interface Issue {
     /** The external issues associated with the issue, if any. */
     external_issues?: Pylon.ExternalIssue[] | undefined;
     /** The time of the first resolution of the issue, if any. Frozen at the issue's first resolution and never updated on reopen/re-resolve. */
-    first_resolution_time?: (string | null) | undefined;
+    first_resolution_time: string | null;
     /** The ID of the user the issue was assigned to when its first response SLA breached, if it breached. */
     first_response_assignee_id_at_breach?: string | undefined;
-    /** The time by which the issue's first response SLA will breach, if any. Only present for issues with an active first response SLA. */
+    /** The time at which the issue's first response SLA breaches (or breached), if any. Omitted once the SLA is met on time. */
     first_response_breach_time?: string | undefined;
+    /** Whether the issue's first response SLA breached, evaluated from the SLA record. Present whenever the issue has a non-canceled first response SLA (`true` if breached, `false` if met on time or still within target). Can differ from the `is_first_response_breach` search filter when an SLA policy is applied after first response. */
+    first_response_breached?: boolean | undefined;
     /** The ID of the user whose action resolved the issue's first response SLA. Absent when resolved by a contact or automation. */
     first_response_resolving_user_id?: string | undefined;
     /** The time in seconds it took for the first response to the issue, if any. */
     first_response_seconds?: number | undefined;
     /** The time of the first response to the issue, if any. */
-    first_response_time?: (string | null) | undefined;
+    first_response_time: string | null;
     follow_up?: Pylon.SlaTimes | undefined;
     google_chat?: Pylon.GoogleChatInfo | undefined;
     /** The ID of the issue. */
     id: string;
     /** Whether this issue is an issue group. */
     is_issue_group: boolean;
+    /** The time of the latest customer message on the issue, if any. */
+    latest_customer_message_time?: string | undefined;
     /** The time of the latest message in the issue, if any. */
-    latest_message_time?: (string | null) | undefined;
+    latest_message_time: string | null;
+    /** The time of the latest vendor message on the issue, if any. */
+    latest_vendor_message_time?: string | undefined;
     /** The link to the issue in Pylon. */
     link: string;
     microsoft_teams?: Pylon.MicrosoftTeamsInfo | undefined;
@@ -71,17 +78,21 @@ export interface Issue {
     /** The number of times the issue has been touched. */
     number_of_touches: number;
     parent_issue_group?: Pylon.MiniIssue | undefined;
-    requester?: (Pylon.MiniContact | null) | undefined;
+    /** Whether the issue has ever been reopened after being resolved. */
+    reopened: boolean;
+    requester: Pylon.MiniContact | null;
     /** The ID of the user the issue was assigned to when its resolution SLA breached, if it breached. */
     resolution_assignee_id_at_breach?: string | undefined;
-    /** The time by which the issue's resolution SLA will breach, if any. Only present for open issues with an active resolution SLA. */
+    /** The time at which the issue's resolution SLA breaches (or breached), if any. Omitted once the SLA is met on time. */
     resolution_breach_time?: string | undefined;
+    /** Whether the issue's resolution SLA breached, evaluated from the SLA record. Present whenever the issue has a non-canceled resolution SLA (`true` if breached, `false` if met on time or still within target). Can differ from the `is_resolution_breach` search filter when an SLA policy is applied after resolution. */
+    resolution_breached?: boolean | undefined;
     /** The ID of the user whose action resolved the issue's resolution SLA. Absent when resolved by a contact or automation. */
     resolution_resolving_user_id?: string | undefined;
     /** The time in seconds it took for the issue to be resolved, if any. */
     resolution_seconds?: number | undefined;
     /** The time of the resolution of the issue, if any. */
-    resolution_time?: (string | null) | undefined;
+    resolution_time: string | null;
     slack?: Pylon.SlackInfo | undefined;
     /** The time the issue was snoozed until in RFC3339 format, if any. */
     snoozed_until_time?: string | undefined;
@@ -94,8 +105,8 @@ export interface Issue {
     /** The state of the issue. Standard values are `new`, `waiting_on_you`, `waiting_on_customer`, `on_hold`, and `closed`; custom status slugs are also supported. */
     state: string;
     /** Tags associated with the issue. */
-    tags?: (string[] | null) | undefined;
-    team?: (Pylon.MiniTeam | null) | undefined;
+    tags: string[];
+    team: Pylon.MiniTeam | null;
     /** The team-scoped SLAs on the issue, if any. One entry per team, mirroring the issue-level first response and resolution SLA fields. */
     team_slas?: Pylon.TeamSla[] | undefined;
     /** A map of status slug to the time in seconds the issue has spent in that status. Keys match the issue's state field and GET /issue-statuses. Includes both base statuses (e.g. "new", "waiting_on_you") and custom statuses. */

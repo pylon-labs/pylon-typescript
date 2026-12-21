@@ -26,7 +26,7 @@ export class ArticlesClient {
     /**
      * Returns a paginated list of articles for the specified knowledge base.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 240 requests per minute
      *
      * @param {Pylon.knowledgeBases.KnowledgeBasesArticlesListRequest} request
      * @param {ArticlesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -157,7 +157,7 @@ export class ArticlesClient {
     /**
      * Creates a new article within a knowledge base.
      *
-     * **Rate limit:** 30 requests per minute
+     * **Rate limit:** 45 requests per minute
      *
      * @param {Pylon.knowledgeBases.KnowledgeBasesArticlesCreateRequest} request
      * @param {ArticlesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -271,7 +271,7 @@ export class ArticlesClient {
     /**
      * Returns a single article by ID within the specified knowledge base.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.knowledgeBases.KnowledgeBasesArticlesGetRequest} request
      * @param {ArticlesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -498,7 +498,7 @@ export class ArticlesClient {
     /**
      * Updates an existing article. Only provided fields are modified.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 180 requests per minute
      *
      * @param {Pylon.knowledgeBases.KnowledgeBasesArticlesUpdateRequest} request
      * @param {ArticlesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -605,6 +605,119 @@ export class ArticlesClient {
             _response.rawResponse,
             "PATCH",
             "/knowledge-bases/{knowledge_base_id}/articles/{article_id}",
+        );
+    }
+
+    /**
+     * Queues regeneration and publication of missing or outdated Auto-translate languages for one published article. Uses the published source version, even when a newer draft exists. Manual translations are skipped and Auto-translate stays enabled. Requires article publishing permission and Auto-translate access. One request covers all supported languages. The response confirms queueing only. Languages are skipped if the source version changes or Auto-translate is turned off before publication.
+     *
+     * **Rate limit:** 30 requests per minute
+     *
+     * @param {Pylon.knowledgeBases.KnowledgeBasesArticlesPublishTranslationsRequest} request
+     * @param {ArticlesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Pylon.BadRequestError}
+     * @throws {@link Pylon.UnauthorizedError}
+     * @throws {@link Pylon.ForbiddenError}
+     * @throws {@link Pylon.NotFoundError}
+     * @throws {@link Pylon.TooManyRequestsError}
+     * @throws {@link Pylon.InternalServerError}
+     * @throws {@link errors.PylonError}
+     * @throws {@link errors.PylonTimeoutError}
+     *
+     * @example
+     *     await client.knowledgeBases.articles.publishTranslations({
+     *         knowledge_base_id: "id",
+     *         article_id: "article_id"
+     *     })
+     */
+    public publishTranslations(
+        request: Pylon.knowledgeBases.KnowledgeBasesArticlesPublishTranslationsRequest,
+        requestOptions?: ArticlesClient.RequestOptions,
+    ): core.HttpResponsePromise<Pylon.PublishArticleTranslationsResponseBody> {
+        return core.HttpResponsePromise.fromPromise(this.__publishTranslations(request, requestOptions));
+    }
+
+    private async __publishTranslations(
+        request: Pylon.knowledgeBases.KnowledgeBasesArticlesPublishTranslationsRequest,
+        requestOptions?: ArticlesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Pylon.PublishArticleTranslationsResponseBody>> {
+        const { knowledge_base_id: knowledgeBaseId, article_id: articleId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.PylonEnvironment.Us,
+                `knowledge-bases/${core.url.encodePathParam(knowledgeBaseId)}/articles/${core.url.encodePathParam(articleId)}/publish-translations`,
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as Pylon.PublishArticleTranslationsResponseBody,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Pylon.BadRequestError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Pylon.UnauthorizedError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Pylon.ForbiddenError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Pylon.NotFoundError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Pylon.TooManyRequestsError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new Pylon.InternalServerError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.PylonError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/knowledge-bases/{knowledge_base_id}/articles/{article_id}/publish-translations",
         );
     }
 

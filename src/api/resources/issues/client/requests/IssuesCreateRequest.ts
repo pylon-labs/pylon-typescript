@@ -34,6 +34,18 @@ import type * as Pylon from "../../../../index.js";
  *
  * @example
  *     {
+ *         body_html: "<p>Can you both confirm the date for our first test order?</p>",
+ *         destination_metadata: {
+ *             destination: "email",
+ *             email: "support@example.com",
+ *             to_emails: ["integration@partner.example"]
+ *         },
+ *         requester_email: "alex@customer.example",
+ *         title: "Order sync setup"
+ *     }
+ *
+ * @example
+ *     {
  *         account_id: "acc_123",
  *         body_html: "<p>We are scheduling maintenance for this weekend.</p>",
  *         destination_metadata: {
@@ -72,7 +84,7 @@ export interface IssuesCreateRequest {
     /** Timestamp of when the issue was created. If not specified, the current time will be used. (RFC3339) */
     created_at?: string;
     /** An array of custom fields to be used on this issue. */
-    custom_fields?: Pylon.CustomFieldValue[];
+    custom_fields?: Pylon.CreateIssueCustomField[];
     /** The ID of a custom issue source (created in the App Directory under Chat > Add Custom Chat App). Sets the issue source to the custom source's slug. Use this for channels Pylon doesn't natively support (e.g. WeChat). Cannot be combined with destination_metadata. */
     custom_issue_source_id?: string;
     /** Whether the issue should be visible in the customer portal. When destination is "customer_portal", this is set to true and cannot be false. */
@@ -98,7 +110,7 @@ export interface IssuesCreateRequest {
     title: string;
     /** Set to "ticket" to create the issue as a ticket. Issues with destination "slack" are otherwise created as conversations so that new top-level channel messages can be grouped into them; all other issues are created as tickets. */
     type?: IssuesCreateRequest.Type;
-    /** The internal Pylon user to attribute the first message to. This does not assign the user as the requester. Only one of user_id or contact_id can be provided. If neither is set, the API token's user is used. A token that acts as a non-admin teammate may only use that teammate's own ID. */
+    /** For drafts, the owner must be an active human teammate with issue write access on the account. Defaults to the token's human user. Service and unlinked tokens must specify user_id. For immediate creation, the internal Pylon user to attribute the first message to. This does not assign the user as the requester. Only one of user_id or contact_id can be provided. If neither is set, the API token's user is used. A token that acts as a non-admin teammate may only use that teammate's own ID. */
     user_id?: string;
 }
 

@@ -20,6 +20,8 @@ export interface IssuesReplyRequest {
     /** Optional contact ID to post the message as. Only one of user_id or contact_id can be provided. */
     contact_id?: string;
     custom_source?: Pylon.CustomSourceInfo;
+    /** Set to true to send this reply without automatically changing the issue's status. Triggers can still change the status. Defaults to false. */
+    disallow_state_transition?: boolean;
     email_info?: Pylon.CreateIssueReplyEmailInfo;
     /** The top-level Pylon message ID to reply to, from the `id` field returned by GET /issues/{id}/messages. The message must belong to the issue in the request path and must be customer-visible, not an internal note. This selects the external conversation or thread where the reply is delivered. For email, it also sets the In-Reply-To and References chain. Do not use a provider-specific message ID or email_info.message_id. */
     message_id: string;

@@ -26,7 +26,7 @@ export class TicketFormsClient {
     /**
      * Returns all ticket forms for the organization.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {TicketFormsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -124,7 +124,7 @@ export class TicketFormsClient {
     /**
      * Returns a single ticket form by ID.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.TicketFormsGetRequest} request
      * @param {TicketFormsClient.RequestOptions} requestOptions - Request-specific configuration.

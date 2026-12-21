@@ -25,6 +25,8 @@ export interface Broadcast {
     /** Next campaign kickoff, when set. Does not describe the recurrence rules. */
     next_kickoff_at?: string | undefined;
     owner_id: string;
+    /** Opaque saved-state revision for updates and sends. */
+    revision: string;
     /** Scheduled time for a one-off broadcast, when set. */
     scheduled_for?: string | undefined;
     /** Campaign kind: send_once, recurring, or series. Clients must tolerate additional kinds. */

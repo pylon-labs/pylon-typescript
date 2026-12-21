@@ -26,7 +26,7 @@ export class ContactsClient {
     /**
      * Returns a paginated list of contacts for the organization.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.ContactsListRequest} request
      * @param {ContactsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -148,7 +148,7 @@ export class ContactsClient {
     /**
      * Creates a new contact with the specified email and optional metadata.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 450 requests per minute
      *
      * @param {Pylon.ContactsCreateRequest} request
      * @param {ContactsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -249,6 +249,106 @@ export class ContactsClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/contacts");
+    }
+
+    /**
+     * Finds the contacts with the given email addresses and erases their personal data from their messages, issues and attachments in the background. Only available to admins. Addresses that match no contact are returned in `not_found` and nothing is erased for them. When at least one address matches, the response is 202 with the ID of the job that performs the erasure.
+     *
+     * **Rate limit:** 30 requests per minute
+     *
+     * @param {Pylon.ContactsEraseRequest} request
+     * @param {ContactsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Pylon.BadRequestError}
+     * @throws {@link Pylon.UnauthorizedError}
+     * @throws {@link Pylon.ForbiddenError}
+     * @throws {@link Pylon.TooManyRequestsError}
+     * @throws {@link Pylon.InternalServerError}
+     * @throws {@link errors.PylonError}
+     * @throws {@link errors.PylonTimeoutError}
+     *
+     * @example
+     *     await client.contacts.erase({
+     *         emails: ["emails"]
+     *     })
+     */
+    public erase(
+        request: Pylon.ContactsEraseRequest,
+        requestOptions?: ContactsClient.RequestOptions,
+    ): core.HttpResponsePromise<Pylon.EraseContactsResponseBody> {
+        return core.HttpResponsePromise.fromPromise(this.__erase(request, requestOptions));
+    }
+
+    private async __erase(
+        request: Pylon.ContactsEraseRequest,
+        requestOptions?: ContactsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Pylon.EraseContactsResponseBody>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.PylonEnvironment.Us,
+                "contacts/erase",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Pylon.EraseContactsResponseBody, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Pylon.BadRequestError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Pylon.UnauthorizedError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Pylon.ForbiddenError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Pylon.TooManyRequestsError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new Pylon.InternalServerError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.PylonError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/contacts/erase");
     }
 
     /**
@@ -379,7 +479,7 @@ export class ContactsClient {
      *
      * Set `field` to the custom field's slug. A custom field with the slug `updated_at` takes precedence over the built-in field.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 240 requests per minute
      *
      * @param {Pylon.ContactsSearchRequest} request
      * @param {ContactsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -489,7 +589,7 @@ export class ContactsClient {
     /**
      * Returns a single contact by ID or external ID.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.ContactsGetRequest} request
      * @param {ContactsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -591,13 +691,14 @@ export class ContactsClient {
     }
 
     /**
-     * Permanently deletes a contact by ID or external ID.
+     * Permanently deletes a contact by ID or external ID. With `erase`, the contact's personal data is erased in the background before the contact is deleted.
      *
      * **Rate limit:** 30 requests per minute
      *
      * @param {Pylon.ContactsDeleteRequest} request
      * @param {ContactsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Pylon.BadRequestError}
      * @throws {@link Pylon.UnauthorizedError}
      * @throws {@link Pylon.ForbiddenError}
      * @throws {@link Pylon.NotFoundError}
@@ -622,7 +723,7 @@ export class ContactsClient {
         request: Pylon.ContactsDeleteRequest,
         requestOptions?: ContactsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Pylon.DeleteContactResponseBody>> {
-        const { id } = request;
+        const { id, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -638,7 +739,10 @@ export class ContactsClient {
             ),
             method: "DELETE",
             headers: _headers,
+            contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -651,6 +755,11 @@ export class ContactsClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new Pylon.BadRequestError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
                 case 401:
                     throw new Pylon.UnauthorizedError(
                         _response.error.body as Pylon.ErrorApiResponseBody,
@@ -691,7 +800,7 @@ export class ContactsClient {
     /**
      * Updates a contact by ID or external ID. Only provided fields are modified.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 450 requests per minute
      *
      * @param {Pylon.ContactsUpdateRequest} request
      * @param {ContactsClient.RequestOptions} requestOptions - Request-specific configuration.

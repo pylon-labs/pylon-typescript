@@ -278,7 +278,7 @@ export class TasksClient {
      *
      * Set `field` to the custom field's slug.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 240 requests per minute
      *
      * @param {Pylon.TasksSearchRequest} request
      * @param {TasksClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -386,7 +386,7 @@ export class TasksClient {
     /**
      * Returns a single task by ID.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.TasksGetRequest} request
      * @param {TasksClient.RequestOptions} requestOptions - Request-specific configuration.

@@ -25,7 +25,7 @@ export class EmailSuppressionsClient {
     /**
      * Returns the email addresses Pylon will not send to, most recently suppressed first. Pass `email` to check a single address; an empty `data` array means it is not suppressed.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.EmailSuppressionsListRequest} request
      * @param {EmailSuppressionsClient.RequestOptions} requestOptions - Request-specific configuration.

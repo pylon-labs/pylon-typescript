@@ -11,6 +11,8 @@ export interface User {
     emails?: (string[] | null) | undefined;
     /** The ID of the user. */
     id: string;
+    /** Whether the user is a non-human bot, AI support agent, or API account rather than a human teammate. */
+    is_bot: boolean;
     /** Whether the user is deactivated. */
     is_deactivated: boolean;
     /** The name of the user. */

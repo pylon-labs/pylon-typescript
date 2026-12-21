@@ -26,7 +26,7 @@ export class TagsClient {
     /**
      * Returns all tags for the organization.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {TagsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -122,7 +122,7 @@ export class TagsClient {
     /**
      * Creates a new tag with the specified value and object type.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 450 requests per minute
      *
      * @param {Pylon.TagsCreateRequest} request
      * @param {TagsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -235,7 +235,7 @@ export class TagsClient {
     /**
      * Returns tags the caller can read, newest first, optionally narrowed to one object type and to values containing search_text.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 240 requests per minute
      *
      * @param {Pylon.TagsSearchRequest} request
      * @param {TagsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -340,7 +340,7 @@ export class TagsClient {
     /**
      * Returns a single tag by ID.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.TagsGetRequest} request
      * @param {TagsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -548,7 +548,7 @@ export class TagsClient {
     /**
      * Updates an existing tag. Only provided fields are modified.
      *
-     * **Rate limit:** 30 requests per minute
+     * **Rate limit:** 45 requests per minute
      *
      * @param {Pylon.TagsUpdateRequest} request
      * @param {TagsClient.RequestOptions} requestOptions - Request-specific configuration.

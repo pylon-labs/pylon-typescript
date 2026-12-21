@@ -9,4 +9,9 @@
 export interface ContactsDeleteRequest {
     /** The ID or external ID of the contact to delete. */
     id: string;
+    /**
+     * Erase the contact's personal data from its messages, issues and attachments before deleting it. Only available to admins.
+     * The erasure runs in the background: the response is 202 with the ID of the job that performs it.
+     */
+    erase?: boolean;
 }

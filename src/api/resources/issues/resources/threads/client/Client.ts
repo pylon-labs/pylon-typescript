@@ -26,7 +26,7 @@ export class ThreadsClient {
     /**
      * Returns all threads for the specified issue.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 240 requests per minute
      *
      * @param {Pylon.issues.IssuesThreadsListRequest} request
      * @param {ThreadsClient.RequestOptions} requestOptions - Request-specific configuration.

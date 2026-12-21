@@ -1,5 +1,6 @@
 export type { ContactsCreateRequest } from "./ContactsCreateRequest.js";
 export type { ContactsDeleteRequest } from "./ContactsDeleteRequest.js";
+export type { ContactsEraseRequest } from "./ContactsEraseRequest.js";
 export type { ContactsGetRequest } from "./ContactsGetRequest.js";
 export type { ContactsListRequest } from "./ContactsListRequest.js";
 export type { ContactsMergeRequest } from "./ContactsMergeRequest.js";

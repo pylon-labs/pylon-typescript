@@ -5,4 +5,8 @@ export interface MiniUser {
     email?: string | undefined;
     /** The ID of the user. */
     id: string;
+    /** Whether the user is a non-human bot, AI support agent, or API account rather than a human teammate. */
+    is_bot?: boolean | undefined;
+    /** The display name of the user. */
+    name?: string | undefined;
 }
