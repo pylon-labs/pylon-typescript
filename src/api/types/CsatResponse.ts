@@ -2,7 +2,7 @@
 
 export interface CsatResponse {
     /** The comment of the CSAT response. */
-    comment?: (string | null) | undefined;
+    comment: string | null;
     /** The score of the CSAT response. */
     score: number;
 }

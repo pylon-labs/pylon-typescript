@@ -25,7 +25,7 @@ export class IssueStatusesClient {
     /**
      * Returns all issue statuses for the organization. Use `slug` as `state` in PATCH /issues and issue search filters.
      *
-     * **Rate limit:** 30 requests per minute
+     * **Rate limit:** 60 requests per minute
      *
      * @param {IssueStatusesClient.RequestOptions} requestOptions - Request-specific configuration.
      *

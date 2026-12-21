@@ -33,6 +33,7 @@ import { TrainingDataClient } from "./api/resources/trainingData/client/Client.j
 import { UserRolesClient } from "./api/resources/userRoles/client/Client.js";
 import { UserStatusesClient } from "./api/resources/userStatuses/client/Client.js";
 import { UsersClient } from "./api/resources/users/client/Client.js";
+import { WebhookEndpointsClient } from "./api/resources/webhookEndpoints/client/Client.js";
 import type { BaseClientOptions, BaseRequestOptions } from "./BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "./BaseClient.js";
 import * as core from "./core/index.js";
@@ -77,6 +78,7 @@ export class PylonClient {
     protected _userRoles: UserRolesClient | undefined;
     protected _userStatuses: UserStatusesClient | undefined;
     protected _users: UsersClient | undefined;
+    protected _webhookEndpoints: WebhookEndpointsClient | undefined;
     protected _qa: QaClient | undefined;
 
     constructor(options: PylonClient.Options) {
@@ -209,6 +211,10 @@ export class PylonClient {
 
     public get users(): UsersClient {
         return (this._users ??= new UsersClient(this._options));
+    }
+
+    public get webhookEndpoints(): WebhookEndpointsClient {
+        return (this._webhookEndpoints ??= new WebhookEndpointsClient(this._options));
     }
 
     public get qa(): QaClient {

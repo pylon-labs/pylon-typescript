@@ -22,6 +22,57 @@ export declare namespace IssuesClient {
     export interface RequestOptions extends BaseRequestOptions {}
 }
 
+function issueBody(
+    request: Pylon.IssuesCreateRequest | Pylon.IssuesCreateDraftRequest,
+    extra: Record<string, unknown> | undefined,
+    draft: boolean,
+) {
+    const body = { ...request, ...extra };
+    if (!draft && (("draft" in request && request.draft === true) || ("draft" in body && body.draft === true))) {
+        throw new Error("Use issues.createDraft() for draft: true");
+    }
+    if (draft && (body.destination_metadata?.destination !== "slack" || !body.destination_metadata.slack_channel_id?.trim())) {
+        throw new Error("Drafts require a Slack destination and slack_channel_id");
+    }
+    if (body.priority != null && !new Set<string>(["urgent", "high", "medium", "low"]).has(body.priority)) {
+        throw new Error("Invalid priority");
+    }
+    if (!draft) {
+        const type = (body as Pylon.IssuesCreateRequest).type;
+        if (type != null && !new Set<string>(["ticket"]).has(type.toLowerCase())) {
+            throw new Error("Invalid issue type");
+        }
+        const metadata = body.destination_metadata as Record<string, unknown> | undefined;
+        if (metadata != null) {
+            const destination = metadata.destination;
+            if (typeof destination !== "string" || !new Set<string>(["slack", "email", "in_app_chat", "customer_portal", "internal", "sms", "whatsapp", "telegram"]).has(destination)) {
+                throw new Error("Invalid destination");
+            }
+            const rules: [string, string[], string[], string[]][] = [["email", ["email"], [], ["email"]], ["sms", [], ["from_sms_phone_number", "from_sms_phone_number_id"], []], ["whatsapp", ["whatsapp_message_template_name", "whatsapp_message_template_language"], ["whatsapp_app_id", "from_whatsapp_phone_number"], ["from_whatsapp_phone_number", "whatsapp_app_id", "whatsapp_message_template_language", "whatsapp_message_template_name"]]];
+            for (const [channel, required, alternatives, nonempty] of rules) {
+                if (channel !== destination) continue;
+                for (const key of nonempty) {
+                    if (!metadata[key] && (metadata[key] != null || required.includes(key))) {
+                        throw new Error("Missing or empty " + key);
+                    }
+                }
+                if (alternatives.length && alternatives.filter(key => metadata[key]).length !== 1) {
+                    throw new Error("Specify exactly one of " + alternatives.join(", "));
+                }
+            }
+        }
+    }
+    for (const field of body.custom_fields ?? []) {
+        if (!field?.slug) {
+            throw new Error("Each custom_fields entry requires a nonempty slug");
+        }
+        if (field.value && field.values?.length) {
+            throw new Error("Specify either value or values for each custom_fields entry");
+        }
+    }
+    return draft ? { ...body, draft: true } : body;
+}
+
 export class IssuesClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<IssuesClient.Options>;
     protected _followers: FollowersClient | undefined;
@@ -62,7 +113,7 @@ export class IssuesClient {
     /**
      * Returns a paginated list of issues created within a required time range (max 365 days). Results are sorted by created_at, newest first. To filter on updated_at or other timestamps, use POST /issues/search.
      *
-     * **Rate limit:** 30 requests per minute
+     * **Rate limit:** 45 requests per minute
      *
      * @param {Pylon.IssuesListRequest} request
      * @param {IssuesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -186,6 +237,8 @@ export class IssuesClient {
      *
      * Requester fields identify the customer, user_id or contact_id identifies the first-message author, and destination_metadata controls delivery. These choices are independent. If destination_metadata is omitted, the first message is an internal note and no customer is contacted. See the request-field descriptions and examples for destination-specific requirements.
      *
+     * If WhatsApp rejects the template message sent to open a whatsapp-destination issue, the issue is not created and the response is HTTP 502 with code whatsapp_send_rejected. errors names the failed step and includes WhatsApp's error code and message, such as 131000.
+     *
      * **Rate limit:** 30 requests per minute
      *
      * @param {Pylon.IssuesCreateRequest} request
@@ -197,6 +250,7 @@ export class IssuesClient {
      * @throws {@link Pylon.NotFoundError}
      * @throws {@link Pylon.TooManyRequestsError}
      * @throws {@link Pylon.InternalServerError}
+     * @throws {@link Pylon.BadGatewayError}
      * @throws {@link errors.PylonError}
      * @throws {@link errors.PylonTimeoutError}
      *
@@ -227,6 +281,18 @@ export class IssuesClient {
      *         account_id: "acc_123",
      *         body_html: "<p>Check recent activity.</p>",
      *         title: "Investigate usage spike"
+     *     })
+     *
+     * @example
+     *     await client.issues.create({
+     *         body_html: "<p>Can you both confirm the date for our first test order?</p>",
+     *         destination_metadata: {
+     *             destination: "email",
+     *             email: "support@example.com",
+     *             to_emails: ["integration@partner.example"]
+     *         },
+     *         requester_email: "alex@customer.example",
+     *         title: "Order sync setup"
      *     })
      *
      * @example
@@ -282,7 +348,7 @@ export class IssuesClient {
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            body: issueBody(request, requestOptions?.additionalBodyParameters, false),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: 0,
             abortSignal: requestOptions?.abortSignal,
@@ -322,6 +388,11 @@ export class IssuesClient {
                     );
                 case 500:
                     throw new Pylon.InternalServerError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 502:
+                    throw new Pylon.BadGatewayError(
                         _response.error.body as Pylon.ErrorApiResponseBody,
                         _response.rawResponse,
                     );
@@ -700,6 +771,12 @@ export class IssuesClient {
      * `number_of_child_issues` | `equals`, `greater_than`, `greater_than_or_equals`, `less_than`, `less_than_or_equals`, `is_set`, `is_unset` |
      * `created_in_channel_id` | `equals`, `in`, `not_in`, `string_contains`, `starts_with`, `ends_with`, `is_set`, `is_unset` |
      * `product_area` | `equals`, `in`, `not_in`, `is_set`, `is_unset` |
+     * `first_response_breach_time` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last`, `is_set`, `is_unset` |
+     * `resolution_breach_time` | `time_is_after`, `time_is_before`, `time_range`, `time_is_in_last`, `time_is_not_in_last`, `is_set`, `is_unset` |
+     * `is_first_response_breach` | `equals`, `in`, `not_in` |
+     * `is_resolution_breach` | `equals`, `in`, `not_in` |
+     * `ai_agent_has_been_assigned` | `equals`, `in`, `not_in` |
+     * `ai_agent_has_escalated` | `equals`, `in`, `not_in` |
      *
      * ### Filter syntax and operators
      *
@@ -726,6 +803,9 @@ export class IssuesClient {
      * `parent_issue_group_id` | The ID of the issue group the issue belongs to. |
      * `product_area` | A product area slug, such as `billing`. |
      * `tags` | A tag name or ID. |
+     * `is_first_response_breach`, `is_resolution_breach` | `true` or `false`. Evaluated against the issue's stored `first_response_breach_time` / `resolution_breach_time` columns, which can differ from the SLA-record-backed `first_response_breached` / `resolution_breached` response fields when an SLA policy is applied after the issue already received a first response or resolution. |
+     * `ai_agent_has_been_assigned` | `true` or `false`. Matches issues an AI support agent has been assigned to. |
+     * `ai_agent_has_escalated` | `true` or `false`. Matches issues an AI support agent escalated or handed off. |
      *
      * ### Messages, timestamps, and counts
      *
@@ -913,7 +993,7 @@ export class IssuesClient {
     /**
      * Returns a single issue by ID or issue number.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.IssuesGetRequest} request
      * @param {IssuesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -1109,7 +1189,7 @@ export class IssuesClient {
     /**
      * Updates an existing issue. Only provided fields are modified.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 180 requests per minute
      *
      * @param {Pylon.IssuesUpdateRequest} request
      * @param {IssuesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -1917,7 +1997,7 @@ export class IssuesClient {
     /**
      * Snoozes an issue until the specified date and time.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 180 requests per minute
      *
      * @param {Pylon.IssuesSnoozeRequest} request
      * @param {IssuesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -2020,5 +2100,116 @@ export class IssuesClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/issues/{issue_id}/snooze");
+    }
+
+    /**
+     * Save a private Slack draft without creating an issue or sending a message. The owner can review and send it from Drafts. Each call saves a separate draft.
+     *
+     * @param {Pylon.IssuesCreateDraftRequest} request
+     * @param {IssuesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Pylon.BadRequestError}
+     * @throws {@link Pylon.UnauthorizedError}
+     * @throws {@link Pylon.ForbiddenError}
+     * @throws {@link Pylon.NotFoundError}
+     * @throws {@link Pylon.TooManyRequestsError}
+     * @throws {@link Pylon.InternalServerError}
+     * @throws {@link errors.PylonError}
+     * @throws {@link errors.PylonTimeoutError}
+     *
+     * @example
+     *     await client.issues.createDraft({
+     *         account_id: "acc_123",
+     *         body_html: "<p>Subscriptions grew 12% this week.</p>",
+     *         title: "Campaign results",
+     *         user_id: "user_123",
+     *         destination_metadata: {
+     *             destination: "slack",
+     *             slack_channel_id: "C0123456789"
+     *         }
+     *     })
+     */
+    public createDraft(
+        request: Pylon.IssuesCreateDraftRequest,
+        requestOptions?: IssuesClient.RequestOptions,
+    ): core.HttpResponsePromise<Pylon.CreateIssueDraftResponseBody> {
+        return core.HttpResponsePromise.fromPromise(this.__createDraft(request, requestOptions));
+    }
+
+    private async __createDraft(
+        request: Pylon.IssuesCreateDraftRequest,
+        requestOptions?: IssuesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Pylon.CreateIssueDraftResponseBody>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.PylonEnvironment.Us,
+                "issues",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: issueBody(request, requestOptions?.additionalBodyParameters, true),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Pylon.CreateIssueDraftResponseBody, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Pylon.BadRequestError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Pylon.UnauthorizedError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Pylon.ForbiddenError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Pylon.NotFoundError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new Pylon.TooManyRequestsError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new Pylon.InternalServerError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.PylonError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/issues");
     }
 }

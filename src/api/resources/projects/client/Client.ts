@@ -159,7 +159,7 @@ export class ProjectsClient {
      *
      * Set `field` to the custom field's slug.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 240 requests per minute
      *
      * @param {Pylon.ProjectsSearchRequest} request
      * @param {ProjectsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -269,7 +269,7 @@ export class ProjectsClient {
     /**
      * Returns a single project by ID.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.ProjectsGetRequest} request
      * @param {ProjectsClient.RequestOptions} requestOptions - Request-specific configuration.

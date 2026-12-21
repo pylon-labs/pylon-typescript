@@ -56,7 +56,7 @@ export class AccountsClient {
     /**
      * Returns a paginated list of accounts for the organization.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.AccountsListRequest} request
      * @param {AccountsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -550,7 +550,7 @@ export class AccountsClient {
      * - `external_ids`
      * - `owner_id`
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 240 requests per minute
      *
      * @param {Pylon.AccountsSearchRequest} request
      * @param {AccountsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -666,7 +666,7 @@ export class AccountsClient {
     /**
      * Returns a single account by ID or external ID.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.AccountsGetRequest} request
      * @param {AccountsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -768,13 +768,14 @@ export class AccountsClient {
     }
 
     /**
-     * Permanently deletes an account by ID or external ID.
+     * Permanently deletes an account by ID or external ID. With `erase`, the account's personal data is erased in the background before the account is deleted.
      *
      * **Rate limit:** 30 requests per minute
      *
      * @param {Pylon.AccountsDeleteRequest} request
      * @param {AccountsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Pylon.BadRequestError}
      * @throws {@link Pylon.UnauthorizedError}
      * @throws {@link Pylon.ForbiddenError}
      * @throws {@link Pylon.NotFoundError}
@@ -799,7 +800,7 @@ export class AccountsClient {
         request: Pylon.AccountsDeleteRequest,
         requestOptions?: AccountsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Pylon.DeleteAccountResponseBody>> {
-        const { id } = request;
+        const { id, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -815,7 +816,10 @@ export class AccountsClient {
             ),
             method: "DELETE",
             headers: _headers,
+            contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -828,6 +832,11 @@ export class AccountsClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new Pylon.BadRequestError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
                 case 401:
                     throw new Pylon.UnauthorizedError(
                         _response.error.body as Pylon.ErrorApiResponseBody,
@@ -868,7 +877,7 @@ export class AccountsClient {
     /**
      * Updates an existing account by ID or external ID. Only provided fields are modified.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 450 requests per minute
      *
      * @param {Pylon.AccountsUpdateRequest} request
      * @param {AccountsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -975,7 +984,7 @@ export class AccountsClient {
     /**
      * Returns the files uploaded to an account, newest first, by account ID or external ID.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.AccountsListFilesRequest} request
      * @param {AccountsClient.RequestOptions} requestOptions - Request-specific configuration.

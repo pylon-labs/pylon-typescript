@@ -12,5 +12,5 @@ export interface SlaTimes {
     /** The elapsed time in seconds, counting only time the issue spent in states that count toward this SLA. May be less than the time between the SLA's start and `time`. */
     seconds?: number | undefined;
     /** The time it was reached, if any. */
-    time?: (string | null) | undefined;
+    time: string | null;
 }

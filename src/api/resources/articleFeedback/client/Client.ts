@@ -25,7 +25,7 @@ export class ArticleFeedbackClient {
     /**
      * Returns a paginated list of knowledge base article feedback for the organization.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 240 requests per minute
      *
      * @param {Pylon.ArticleFeedbackListRequest} request
      * @param {ArticleFeedbackClient.RequestOptions} requestOptions - Request-specific configuration.

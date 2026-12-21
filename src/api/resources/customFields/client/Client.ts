@@ -32,7 +32,7 @@ export class CustomFieldsClient {
     /**
      * Returns all custom field definitions for the specified object type. Use `slug` (and `select_metadata.options[].slug` for option values) in API writes and filters.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.CustomFieldsListRequest} request
      * @param {CustomFieldsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -143,7 +143,7 @@ export class CustomFieldsClient {
     /**
      * Creates a new custom field definition for the specified object type.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 180 requests per minute
      *
      * @param {Pylon.CustomFieldsCreateRequest} request
      * @param {CustomFieldsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -251,7 +251,7 @@ export class CustomFieldsClient {
     /**
      * Returns a single custom field definition by ID.
      *
-     * **Rate limit:** 300 requests per minute
+     * **Rate limit:** 600 requests per minute
      *
      * @param {Pylon.CustomFieldsGetRequest} request
      * @param {CustomFieldsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -355,7 +355,7 @@ export class CustomFieldsClient {
     /**
      * Updates a custom field definition. Only provided fields are modified.
      *
-     * **Rate limit:** 120 requests per minute
+     * **Rate limit:** 180 requests per minute
      *
      * @param {Pylon.CustomFieldsUpdateRequest} request
      * @param {CustomFieldsClient.RequestOptions} requestOptions - Request-specific configuration.
