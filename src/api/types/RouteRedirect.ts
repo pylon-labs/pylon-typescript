@@ -9,8 +9,10 @@ export interface RouteRedirect {
     id: string;
     /** The language of the object to redirect to. */
     language?: string | undefined;
-    /** The ID of the object to redirect to. Empty when object_type is knowledgebase. */
+    /** The ID of the object to redirect to. Empty when object_type is knowledgebase or external_url. */
     object_id: string;
-    /** The type of the object to redirect to: article, collection, or knowledgebase for the knowledge base homepage. */
+    /** The type of the object to redirect to: article, collection, knowledgebase for the knowledge base homepage, or external_url for an external URL. */
     object_type: string;
+    /** The external URL to redirect to when object_type is external_url. */
+    to_url?: string | undefined;
 }
