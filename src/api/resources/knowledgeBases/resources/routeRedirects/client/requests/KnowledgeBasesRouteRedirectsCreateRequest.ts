@@ -13,10 +13,12 @@ export interface KnowledgeBasesRouteRedirectsCreateRequest {
     knowledge_base_id: string;
     /** The path to redirect from. */
     from_path: string;
-    /** Language of the object to redirect to. If not specified, the default language of the knowledge base will be used. */
+    /** Language of the object to redirect to. If not specified, the default language of the knowledge base will be used. Not supported when object_type is "external_url". */
     language?: string;
-    /** The ID of the article or collection to redirect to. Omit when object_type is "knowledgebase". */
+    /** The ID of the article or collection to redirect to. Omit when object_type is "knowledgebase" or "external_url". */
     object_id?: string;
-    /** The type of the object to redirect to: "article", "collection", or "knowledgebase" for the knowledge base homepage. */
+    /** The type of the object to redirect to: "article", "collection", "knowledgebase" for the knowledge base homepage, or "external_url" for an external URL. */
     object_type: string;
+    /** The external http:// or https:// URL to redirect to. Required when object_type is "external_url"; omit otherwise. */
+    to_url?: string;
 }

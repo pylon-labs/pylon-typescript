@@ -127,7 +127,7 @@ export class RouteRedirectsClient {
     }
 
     /**
-     * Creates a path redirect within a knowledge base, mapping a source path to an article or collection.
+     * Creates a path redirect within a knowledge base, mapping a source path to an article, collection, homepage, or external URL.
      *
      * **Rate limit:** 45 requests per minute
      *

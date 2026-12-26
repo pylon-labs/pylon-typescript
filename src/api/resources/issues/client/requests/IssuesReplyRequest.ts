@@ -25,6 +25,8 @@ export interface IssuesReplyRequest {
     email_info?: Pylon.CreateIssueReplyEmailInfo;
     /** The top-level Pylon message ID to reply to, from the `id` field returned by GET /issues/{id}/messages. The message must belong to the issue in the request path and must be customer-visible, not an internal note. This selects the external conversation or thread where the reply is delivered. For email, it also sets the In-Reply-To and References chain. Do not use a provider-specific message ID or email_info.message_id. */
     message_id: string;
+    /** Set to true to stop Slack from showing link and media previews for URLs in this reply. Only affects replies delivered to Slack. Defaults to false. */
+    suppress_link_previews?: boolean;
     /** Optional user ID to post the message as. Only one of user_id or contact_id can be provided. A token that acts as a non-admin teammate may only use that teammate's own ID. */
     user_id?: string;
 }

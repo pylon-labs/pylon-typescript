@@ -3,6 +3,8 @@
 export interface SlackInfo {
     /** The Slack channel ID associated with the issue. */
     channel_id: string;
+    /** The name of the Slack channel, without the leading #. Omitted when Pylon doesn't know the name. */
+    channel_name?: string | undefined;
     /** The root message ID of slack message that started issue. */
     message_ts: string;
     /** The Slack workspace ID associated with the issue. */

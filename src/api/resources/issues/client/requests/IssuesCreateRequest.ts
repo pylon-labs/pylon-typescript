@@ -69,6 +69,8 @@ import type * as Pylon from "../../../../index.js";
  *     }
  */
 export interface IssuesCreateRequest {
+    /** Optional key of 1 to 255 characters that makes retries safe, such as your own incident or request ID. A retry with the same key and request body returns the issue the first request created instead of creating another one. Scoped to the organization and retained for 14 days. Not supported for drafts. */
+    "Idempotency-Key"?: string;
     /** The account that this issue belongs to. If requester_id is also provided, the requester must belong to this account. If requester_email is provided, the contact is found or created in this account. */
     account_id?: string;
     /** The user the issue should be assigned to. */
