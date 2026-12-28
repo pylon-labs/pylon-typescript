@@ -18,12 +18,16 @@ export interface CallRecordingsCreateRequest {
     account_id?: string;
     /** The source of the recording. Must be `custom_call_recorder`, which requires the Custom Call Recorder integration to be enabled. */
     app_type: CallRecordingsCreateRequest.AppType;
+    /** The iCalendar UID of the meeting invitation. Maximum 512 characters. */
+    calendar_uid?: string;
     /** The transcript, one entry per utterance. `custom_call_recorder` takes its transcript only from this field and ignores a plain-text transcript. */
     call_recording_messages: Pylon.CreateCallRecordingMessageRequest[];
     /** Custom fields to set on the call recording. Use slugs from GET /custom-fields?object_type=meeting. Each entry needs a slug and either value or values, not both. */
     custom_fields?: Pylon.CustomFieldValue[];
     /** When the call ended, in RFC3339 format (e.g. 2025-01-01T01:00:00Z). */
     end_time: string;
+    /** The URL participants used to join the live call. Maximum 2048 characters. */
+    meeting_url?: string;
     /** Comma-separated emails of everyone on the call (e.g. "alice@customer.com,bob@yourcompany.com"). Used to match the account when account_id is omitted. Every speaker_email in call_recording_messages must be in this list or match primary_user_email. */
     participant_emails?: string;
     /** The email of the Pylon user who owns the recording. Counted as a participant, so it does not need to be repeated in participant_emails. */
@@ -32,6 +36,8 @@ export interface CallRecordingsCreateRequest {
     recording_id?: string;
     /** A link to the recording in your call recorder. Maximum 255 characters. */
     recording_url?: string;
+    /** When the call was scheduled to start, in RFC3339 format (e.g. 2025-01-01T00:00:00Z). */
+    scheduled_start_time?: string;
     /** When the call started, in RFC3339 format (e.g. 2025-01-01T00:00:00Z). */
     start_time: string;
     /** The title of the call recording. */

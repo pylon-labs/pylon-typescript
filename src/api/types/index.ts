@@ -105,6 +105,7 @@ export * from "./DeleteTeamResponseBody.js";
 export * from "./DeleteTrainingDataDocumentsResponseBody.js";
 export * from "./DeleteWebhookEndpointResponseBody.js";
 export * from "./DestinationMetadata.js";
+export * from "./DiscordInfo.js";
 export * from "./EmailActivity.js";
 export * from "./EmailActivityMessage.js";
 export * from "./EmailEvent.js";
