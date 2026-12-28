@@ -5,4 +5,6 @@ export interface CsatResponse {
     comment: string | null;
     /** The score of the CSAT response. */
     score: number;
+    /** The time the CSAT response was submitted, in RFC3339 format, if available. */
+    submitted_at?: string | undefined;
 }

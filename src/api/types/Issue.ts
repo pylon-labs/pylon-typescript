@@ -39,6 +39,7 @@ export interface Issue {
     customer_portal_title: string;
     /** Whether the issue is visible in the customer portal. */
     customer_portal_visible: boolean;
+    discord?: Pylon.DiscordInfo | undefined;
     /** Incidents from incident.io or Rootly linked to this issue. */
     external_incidents?: Pylon.ExternalIncident[] | undefined;
     /** The external issues associated with the issue, if any. */
