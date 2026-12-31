@@ -22,7 +22,7 @@ export interface CallRecordingsCreateRequest {
     calendar_uid?: string;
     /** The transcript, one entry per utterance. `custom_call_recorder` takes its transcript only from this field and ignores a plain-text transcript. */
     call_recording_messages: Pylon.CreateCallRecordingMessageRequest[];
-    /** Custom fields to set on the call recording. Use slugs from GET /custom-fields?object_type=meeting. Each entry needs a slug and either value or values, not both. */
+    /** Custom fields to set on the call recording. Use slugs from GET /custom-fields?object_type=meeting. Each entry needs a slug and either value or values, not both. Recordings of the same meeting share custom fields. If more than one recording sets the same field, the latest value replaces the earlier one. */
     custom_fields?: Pylon.CustomFieldValue[];
     /** When the call ended, in RFC3339 format (e.g. 2025-01-01T01:00:00Z). */
     end_time: string;

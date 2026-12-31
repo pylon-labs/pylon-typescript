@@ -5,5 +5,7 @@ import type * as Pylon from "../index.js";
 export interface SearchIssuesResponseBody {
     data: Pylon.Issue[];
     pagination?: Pylon.Pagination | undefined;
+    /** Whether the caller's permissions may leave out issues that match the search. It depends only on the caller's access, not on which issues matched. */
+    permission_limited?: boolean | undefined;
     request_id: string;
 }

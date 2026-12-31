@@ -6,6 +6,8 @@ export interface GetIssueMessagesResponseBody {
     /** The data payload of the response. */
     data: Pylon.Message[];
     pagination?: Pylon.Pagination | undefined;
+    /** Whether messages were left out because they are in internal threads the caller can't see. */
+    permission_limited?: boolean | undefined;
     /** The request ID for tracking. */
     request_id: string;
 }

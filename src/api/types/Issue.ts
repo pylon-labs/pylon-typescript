@@ -79,6 +79,7 @@ export interface Issue {
     /** The number of times the issue has been touched. */
     number_of_touches: number;
     parent_issue_group?: Pylon.MiniIssue | undefined;
+    product_area?: Pylon.IssueProductArea | undefined;
     /** Whether the issue has ever been reopened after being resolved. */
     reopened: boolean;
     requester: Pylon.MiniContact | null;

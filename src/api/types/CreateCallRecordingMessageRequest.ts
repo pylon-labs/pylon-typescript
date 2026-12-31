@@ -5,8 +5,8 @@ export interface CreateCallRecordingMessageRequest {
     message_at_ms?: number | undefined;
     /** What the speaker said. Must not be empty. */
     message_content: string;
-    /** The speaker's email. Must appear in participant_emails or match primary_user_email (case-insensitive). Each message needs speaker_email, speaker_name, or both. */
+    /** The speaker's email. When provided, must appear in participant_emails or match primary_user_email (case-insensitive). Omit both speaker_email and speaker_name if the speaker is unknown. */
     speaker_email?: string | undefined;
-    /** The speaker's display name. Each message needs speaker_email, speaker_name, or both. */
+    /** The speaker's display name. Defaults to "Unknown Speaker" when both speaker_email and speaker_name are empty. */
     speaker_name?: string | undefined;
 }

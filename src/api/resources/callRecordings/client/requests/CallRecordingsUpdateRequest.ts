@@ -13,6 +13,6 @@ export interface CallRecordingsUpdateRequest {
     id: string;
     /** The account ID to associate with the call recording. Pass an empty string to remove the account association. */
     account_id?: string;
-    /** An array of custom fields to set on the call recording. Only passed in fields will be modified. */
+    /** An array of custom fields to set on the call recording. Only passed in fields will be modified. Recordings of the same meeting share custom fields. If more than one recording sets the same field, the latest value replaces the earlier one. */
     custom_fields?: Pylon.CustomFieldValue[];
 }
