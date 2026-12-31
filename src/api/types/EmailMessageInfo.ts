@@ -7,6 +7,17 @@ export interface EmailMessageInfo {
     bcc_emails?: (string[] | null) | undefined;
     /** The email addresses of the CC recipients of the message. */
     cc_emails?: (string[] | null) | undefined;
+    /**
+     * Whether a valid DKIM signature came from exactly the domain in from_email.
+     * False when that was not confirmed, including signatures from a parent domain, a subdomain, or an email service.
+     */
+    dkim_from_domain_aligned: boolean;
+    /**
+     * The DKIM result behind sender_authentication_status. One of "pass", "fail", or "unknown".
+     * "pass" means a signature validated, from any domain. "fail" means the message was signed but no signature validated.
+     * "unknown" means the message was unsigned or has no recorded result.
+     */
+    dkim_status: string;
     /** The email address of the sender of the message. */
     from_email: string;
     /** The RFC 5322 Message-ID header value for this email. This is a provider-specific identifier, not the top-level Pylon message ID, and cannot be used as message_id when posting a reply or internal note. */
@@ -34,6 +45,12 @@ export interface EmailMessageInfo {
      * provider did not scan that has no valid DKIM signature from the From domain.
      */
     sender_authentication_status: string;
+    /**
+     * The SPF result behind sender_authentication_status. One of "pass", "fail", or "unknown".
+     * "unknown" includes a softfail, a sender domain with no SPF record, and mail with no recorded result.
+     * "pass" does not mean the From address was authenticated.
+     */
+    spf_status: string;
     /** The email addresses of the recipients of the message. */
     to_emails?: (string[] | null) | undefined;
 }

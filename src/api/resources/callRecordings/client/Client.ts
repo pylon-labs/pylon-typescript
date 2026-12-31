@@ -9,6 +9,7 @@ import * as environments from "../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
 import * as Pylon from "../../../index.js";
+import { TranscriptClient } from "../resources/transcript/client/Client.js";
 
 export declare namespace CallRecordingsClient {
     export type Options = BaseClientOptions;
@@ -18,9 +19,14 @@ export declare namespace CallRecordingsClient {
 
 export class CallRecordingsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<CallRecordingsClient.Options>;
+    protected _transcript: TranscriptClient | undefined;
 
     constructor(options: CallRecordingsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
+    }
+
+    public get transcript(): TranscriptClient {
+        return (this._transcript ??= new TranscriptClient(this._options));
     }
 
     /**
@@ -144,6 +150,16 @@ export class CallRecordingsClient {
     }
 
     /**
+     * ### List all recordings
+     *
+     * Omit `filter` to list every recording, newest first. To get the next page, send the same request with `cursor` set to `pagination.cursor`. Stop only when the response has no `pagination`: a page can have fewer rows than `limit`, or none, while more remain.
+     *
+     * ### Restricted recordings
+     *
+     * Recordings your token can't fully read are either left out or returned with only `id`, `title`, and `participant_emails`. In those rows, `summary` says that access is restricted, other fields are empty, and timestamps are `0001-01-01T00:00:00Z`. Requests for their transcripts return 404. This includes recordings with no linked account, unless the token's user was on the call.
+     *
+     * ### Filterable fields
+     *
      * Filterable fields and their allowed operators:
      *
      * Field | Allowed operators |
@@ -496,6 +512,7 @@ export class CallRecordingsClient {
      * @throws {@link Pylon.UnauthorizedError}
      * @throws {@link Pylon.ForbiddenError}
      * @throws {@link Pylon.NotFoundError}
+     * @throws {@link Pylon.ConflictError}
      * @throws {@link Pylon.TooManyRequestsError}
      * @throws {@link Pylon.InternalServerError}
      * @throws {@link errors.PylonError}
@@ -569,6 +586,11 @@ export class CallRecordingsClient {
                     );
                 case 404:
                     throw new Pylon.NotFoundError(
+                        _response.error.body as Pylon.ErrorApiResponseBody,
+                        _response.rawResponse,
+                    );
+                case 409:
+                    throw new Pylon.ConflictError(
                         _response.error.body as Pylon.ErrorApiResponseBody,
                         _response.rawResponse,
                     );

@@ -812,7 +812,7 @@ export class IssuesClient {
      * `customer_portal_visible` | `true` or `false`. Issue groups always match `false`. |
      * `reopened` | `true` or `false`. Set the first time an issue is reopened after being resolved; stays set and records no timestamp. |
      * `parent_issue_group_id` | The ID of the issue group the issue belongs to. |
-     * `product_area` | A product area slug, such as `billing`. |
+     * `product_area` | A product area slug from `product_area.slug`, such as `billing` or `integrations/slack`. Matching a parent slug also matches its subareas. |
      * `tags` | A tag name or ID. |
      * `is_first_response_breach`, `is_resolution_breach` | `true` or `false`. Evaluated against the issue's stored `first_response_breach_time` / `resolution_breach_time` columns, which can differ from the SLA-record-backed `first_response_breached` / `resolution_breached` response fields when an SLA policy is applied after the issue already received a first response or resolution. |
      * `ai_agent_has_been_assigned` | `true` or `false`. Matches issues an AI support agent has been assigned to. |
